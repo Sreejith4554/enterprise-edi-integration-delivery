@@ -1,18 +1,18 @@
 # Enterprise EDI Integration Delivery Platform
 
-> **Project delivery case study:** taking a fictional B2B order integration from requirements and acceptance criteria through implementation, testing, release readiness, operational recovery, and verification.
+I built this runnable B2B order integration to address a delivery challenge: receiving orders in different formats, validating them consistently, processing them reliably and giving operations a clear view of failures and recovery. The platform connects order intake, canonical mapping, RabbitMQ messaging and downstream ERP simulation.
 
-A runnable B2B order-to-cash integration built to demonstrate practical **integration delivery, project coordination, and execution discipline**.
+**Ownership:** Sreejith Sivakumar | Scope, requirements, integration dependencies, backlog, RAID, acceptance criteria, release readiness and operational handover.
 
-In this scenario, fictional **Nordic Retail GmbH** submits purchase orders to fictional **Atlas Consumer Products**. JSON and a deliberately limited EDIFACT-like ORDERS format converge on a canonical model, pass through RabbitMQ, and create an order in a separate HTTP ERP simulator.
+In the modelled trading-partner scenario, **Nordic Retail GmbH** submits purchase orders to **Atlas Consumer Products**. Both organisations are fictional. JSON and a deliberately limited EDIFACT-like ORDERS format converge on a canonical model, pass through RabbitMQ, and create an order in a separate HTTP ERP simulator.
 
-This repository is intentionally more than an application. It includes the delivery controls surrounding the technical solution: **backlog, acceptance criteria, RAID register, release checklist, architecture documentation, testing strategy, operational runbook, failure/recovery scenarios, and verification evidence.**
+The integration is accompanied by the delivery controls needed to make it traceable from requirements to operations: **backlog, acceptance criteria, RAID register, release checklist, architecture documentation, testing strategy, operational runbook, failure/recovery scenarios, and verification evidence.**
 
-> **Portfolio disclosure:** This is a self-directed learning and portfolio implementation. It does not represent a real customer deployment, SAP implementation, EDI certification, or professional project engagement. See [verification](docs/verification.md) for what has actually been tested.
+> **Runtime scope:** The integration executes locally against an ERP simulator and fictional trading-partner data. See [verification](docs/verification.md) for tested behavior; production connectivity and EDI certification are outside the current scope.
 
 ---
 
-## What This Project Demonstrates
+## Delivery controls and evidence
 
 | Delivery Area | Evidence in This Repository |
 |---|---|
@@ -77,7 +77,7 @@ The downstream ERP is represented by a separate HTTP simulator so that the integ
 
 The operational dashboard provides a consolidated view of integration activity, including message volumes, processing status, source format, correlation IDs, and downstream ERP order references.
 
-![Atlas Integration Monitor — operational dashboard](docs/images/dashboard-overview.png)
+![Atlas Integration Monitor: operational dashboard](docs/images/dashboard-overview.png)
 
 *Operational view showing successful JSON and EDI order processing with end-to-end correlation and ERP references.*
 
@@ -608,7 +608,7 @@ This sequence shows the project from **delivery definition → technical solutio
 
 ## Scope & Limitations
 
-This is a **local portfolio and learning implementation**, not a production integration platform.
+The platform runs in a local integration environment. Production deployment requires additional engineering and acceptance testing.
 
 It does not provide:
 
@@ -647,12 +647,6 @@ Version 1 initializes a fresh schema using `create_all`; automatic migration of 
 
 ---
 
-## Project Objective
+## Delivery ownership
 
-The objective of this project is **not** to present myself as an EDI developer or claim production integration experience.
-
-It is to demonstrate how I approach a technically complex delivery:
-
-**structure the requirements → define acceptance criteria → identify risks → coordinate implementation → validate the integrated workflow → manage failure scenarios → prepare release controls → document operations → verify the result**
-
-That delivery mindset is the core of this portfolio project.
+I structured the delivery around the interfaces and handoffs that determine whether an integration works reliably: requirements, acceptance criteria, data mapping, risk and dependency management, validation, fault recovery, release controls and operational handover. The implementation and evidence make each of those decisions traceable.
