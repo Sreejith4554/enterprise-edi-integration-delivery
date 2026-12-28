@@ -1,4 +1,12 @@
-# Verification record — 2026-09-30
+# Verification record
+
+## Hosted CI update: 20 December 2026
+
+[Integration CI run 50617932282](https://github.com/Sreejith4554/enterprise-edi-integration-delivery/actions/runs/50617932282) completed successfully on the default branch. The hosted job records successful Ruff lint/format, pytest, Compose configuration, full Compose build/start, and `scripts/smoke.py --chaos` steps. This establishes that those gates ran successfully in that hosted environment. No production deployment, full EDIFACT certification, load test or penetration test is implied.
+
+The following section is the original local verification record; its limitations apply to that earlier session, not the later hosted run.
+
+## Original local verification: 30 September 2026
 
 ## Observed passes
 
@@ -9,7 +17,7 @@
 - Health correctly returned 503 with database ok and broker down in this limited live environment.
 - Compose and GitHub Actions YAML parsed successfully. Dependency graph, readiness conditions and workflow commands were inspected. This is not a Docker execution result.
 
-## Explicitly unverified / blocked
+## Explicitly unverified / blocked in the original local session
 
 - Docker is absent in the authoring environment. System package installation was denied. PostgreSQL, RabbitMQ and the complete Docker Compose stack were **not run here**.
 - The real asynchronous infrastructure smoke test is implemented in `scripts/smoke.py` and wired into CI, but **not executed** in this session.
