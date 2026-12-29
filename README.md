@@ -1,5 +1,7 @@
 # Enterprise EDI Integration Delivery Platform
 
+![Project overview: Enterprise EDI Integration Delivery](assets/project-banner.svg)
+
 I built this runnable B2B order integration to address a delivery challenge: receiving orders in different formats, validating them consistently, processing them reliably and giving operations a clear view of failures and recovery. The platform connects order intake, canonical mapping, RabbitMQ messaging and downstream ERP simulation.
 
 **Ownership:** Sreejith Sivakumar | Scope, requirements, integration dependencies, backlog, RAID, acceptance criteria, release readiness and operational handover.
