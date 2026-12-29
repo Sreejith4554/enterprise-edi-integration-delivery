@@ -1,0 +1,55 @@
+name: Delivery and governance work item
+description: Record a real requirement, change, defect, risk or review with evidence.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This reference portfolio uses synthetic data. Do not post confidential information, credentials, personal data or undisclosed vulnerabilities. If private security reporting is available, use it for sensitive findings.
+        Scope: Order mapping, canonical validation, idempotency, retry/recovery and integration evidence.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Work item type
+      options:
+        - Business requirement
+        - Feature request
+        - Defect
+        - Risk
+        - Change request
+        - Technical improvement
+        - Public security advisory / safe security improvement
+        - Documentation update
+    validations:
+      required: true
+  - type: textarea
+    id: need
+    attributes:
+      label: Business context and observed evidence
+      description: Explain the actual problem, impact and relevant source, link, log or synthetic scenario.
+    validations:
+      required: true
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Proposed priority
+      options:
+        - P0 - Blocking or security exposure
+        - P1 - Core delivery value
+        - P2 - Improvement
+        - P3 - Future consideration
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria and validation
+      description: State observable test or review conditions; avoid unsupported results.
+    validations:
+      required: true
+  - type: textarea
+    id: dependencies
+    attributes:
+      label: Dependencies, risk and decision needed
+      description: Link related issues or PRs. Record required owner approval and unresolved risk.
+    validations:
+      required: false
